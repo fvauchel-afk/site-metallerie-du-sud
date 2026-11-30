@@ -179,12 +179,12 @@ h1, h2, h3, h4 {
   transition: padding var(--transition), box-shadow var(--transition);
 }
 .logo-img {
-  height: 42px;
+  height: 50px;
   width: auto;
   display: block;
 }
 .site-header.scrolled .logo-card { padding: 6px 12px; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12); }
-.site-header.scrolled .logo-img { height: 34px; }
+.site-header.scrolled .logo-img { height: 42px; }
 
 .main-nav ul { display: flex; align-items: center; gap: 22px; }
 
@@ -1081,7 +1081,7 @@ h1, h2, h3, h4 {
   margin-bottom: 14px;
 }
 .footer-brand-logo {
-  height: 56px;
+  height: 64px;
   width: auto;
   display: block;
   flex-shrink: 0;
