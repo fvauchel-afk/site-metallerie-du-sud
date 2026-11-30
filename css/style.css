@@ -169,22 +169,19 @@ h1, h2, h3, h4 {
 /* Le nouveau logo (texte gris/bleu) est peu lisible sur une photo ou un fond
    sombre : on le pose sur une petite carte blanche pour qu'il reste net et
    bien visible partout (en-tête transparent, en-tête au scroll, footer). */
-.logo-card {
-  display: inline-flex;
-  align-items: center;
-  background: #fff;
-  border-radius: 10px;
-  padding: 8px 14px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
-  transition: padding var(--transition), box-shadow var(--transition);
-}
+/* Logo posé directement sur l'en-tête, sans cartouche blanc (30/11/2026) : version blanche sur la photo,
+   version bleue quand l'en-tête devient blanc au défilement. */
+.logo { display: inline-flex; align-items: center; }
 .logo-img {
-  height: 50px;
+  height: 58px;
   width: auto;
   display: block;
+  transition: height var(--transition);
 }
-.site-header.scrolled .logo-card { padding: 6px 12px; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12); }
-.site-header.scrolled .logo-img { height: 42px; }
+.logo-fonce { display: none; }
+.site-header.scrolled .logo-clair { display: none; }
+.site-header.scrolled .logo-fonce { display: block; }
+.site-header.scrolled .logo-img { height: 46px; }
 
 .main-nav ul { display: flex; align-items: center; gap: 22px; }
 
