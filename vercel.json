@@ -1,0 +1,8 @@
+{
+  "headers": [
+    {
+      "source": "/images/logo-(.*)",
+      "headers": [{"key": "Access-Control-Allow-Origin", "value": "*"}]
+    }
+  ]
+}
