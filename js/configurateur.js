@@ -5,7 +5,7 @@
   var CLE = "mds-configurateur-session";
   var $ = function (id) { return document.getElementById(id); };
   var page = $("cfg-page"), accueil = $("cfg-accueil"), espace = $("cfg-espace"), cadre = $("cfg-cadre");
-  var fc = $("form-connexion"), fi = $("form-inscription"), envoye = $("cfg-envoye");
+  var fc = $("form-connexion"), fi = $("form-inscription"), envoye = $("cfg-envoye"), fo = $("form-oubli"), fr = $("form-reinit");
   var oc = $("onglet-connexion"), oi = $("onglet-inscription");
 
   // L'en-tête reste en version claire sur cette page (pas de photo derrière).
@@ -19,8 +19,9 @@
 
   function onglet(inscription) {
     oc.setAttribute("aria-selected", String(!inscription)); oi.setAttribute("aria-selected", String(inscription));
-    fc.hidden = inscription; fi.hidden = !inscription; envoye.hidden = true;
+    fc.hidden = inscription; fi.hidden = !inscription; envoye.hidden = true; fo.hidden = true; fr.hidden = true;
   }
+  function seul(form) { fc.hidden = true; fi.hidden = true; envoye.hidden = true; fo.hidden = form !== fo; fr.hidden = form !== fr; oc.setAttribute("aria-selected", "true"); oi.setAttribute("aria-selected", "false"); }
   oc.addEventListener("click", function () { onglet(false); });
   oi.addEventListener("click", function () { onglet(true); });
 
@@ -61,12 +62,43 @@
   fc.addEventListener("submit", function (e) {
     e.preventDefault();
     var msg = $("c-msg");
-    occupe(fc, true, "Connexion…"); message(msg, "");
+    occupe(fc, true, "Connexion…"); message(msg, ""); message($("c-ok"), "");
     appeler({ action: "connexion", login: $("c-login").value, password: $("c-password").value }).then(function (r) {
       if (!r.ok || !r.d.jeton) { message(msg, r.d.error || "Connexion impossible. Réessayez."); return; }
       $("c-password").value = "";
-      var s = { jeton: r.d.jeton, societe: r.d.societe || "" }; ecrire(s); ouvrir(s);
+      var s = { jeton: r.d.jeton, id: r.d.id || "", societe: r.d.societe || "" }; ecrire(s); ouvrir(s);
     }).catch(function () { message(msg, HORS_LIGNE); }).then(function () { occupe(fc, false); });
+  });
+
+  // ---- Mot de passe oublié ----
+  $("lien-oubli").addEventListener("click", function () { seul(fo); message($("o-msg"), ""); $("o-ok").hidden = true; $("o-login").value = $("c-login").value; $("o-login").focus(); });
+  $("retour-connexion").addEventListener("click", function () { onglet(false); });
+  fo.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var msg = $("o-msg"); message(msg, ""); $("o-ok").hidden = true;
+    if ($("o-login").value.trim().length < 4) { message(msg, "Indiquez votre identifiant ou votre adresse e-mail."); $("o-login").focus(); return; }
+    occupe(fo, true, "Envoi…");
+    appeler({ action: "oubli", login: $("o-login").value }).then(function (r) {
+      if (!r.ok) { message(msg, r.d.error || "Envoi impossible. Réessayez."); return; }
+      $("o-ok").hidden = false; $("o-ok").focus();
+    }).catch(function () { message(msg, HORS_LIGNE); }).then(function () { occupe(fo, false); });
+  });
+  var lien = /^#reinit=([A-Za-z0-9_-]{30,80})$/.exec(location.hash || "");
+  var jetonReinit = lien ? lien[1] : "";
+  window.addEventListener("hashchange", function () { if (/^#reinit=/.test(location.hash)) location.reload(); });
+  if (jetonReinit) {
+    try { history.replaceState(null, "", location.pathname); } catch (e) { /* l'adresse garde le lien */ }
+    ecrire(null); seul(fr); $("r-password").focus();
+  }
+  fr.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var msg = $("r-msg"), p1 = $("r-password").value, p2 = $("r-password2").value;
+    if (p1 !== p2) { message(msg, "Les deux mots de passe ne sont pas identiques."); marquer(fr, "password2"); return; }
+    occupe(fr, true, "Enregistrement…"); message(msg, "");
+    appeler({ action: "reinit", jeton: jetonReinit, password: p1, password2: p2 }).then(function (r) {
+      if (!r.ok) { message(msg, r.d.error || "Enregistrement impossible. Réessayez."); marquer(fr, r.d.champ); return; }
+      fr.reset(); jetonReinit = ""; onglet(false); message($("c-ok"), "Votre mot de passe est enregistré. Vous pouvez vous connecter."); $("c-login").focus();
+    }).catch(function () { message(msg, HORS_LIGNE); }).then(function () { occupe(fr, false); });
   });
 
   // ---- Configurateur ----
@@ -97,5 +129,5 @@
     fermer("");
   });
 
-  var deja = lire(); if (deja && deja.jeton) ouvrir(deja);
+  var deja = lire(); if (!jetonReinit && deja && deja.jeton) ouvrir(deja);
 })();

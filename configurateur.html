@@ -40,6 +40,8 @@
     .cfg-msg.ok { background: #e8f1e4; color: var(--color-primary-dark); border: 1px solid #bcd3b3; }
     .cfg-rgpd { font-size: 0.85rem; color: var(--color-text-light); line-height: 1.5; }
     .cfg-rgpd a { color: var(--color-primary); text-decoration: underline; }
+    .cfg-titre { font-size: 1.15rem; }
+    .cfg-lien { font: inherit; color: var(--color-primary); text-decoration: underline; background: none; border: 0; padding: 4px 0; cursor: pointer; }
     .cfg-barre { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .cfg-barre p { font-weight: 600; }
     .cfg-barre button { font: 600 0.95rem var(--font-body); padding: 10px 16px; border-radius: 8px; border: 1px solid var(--color-primary); background: #fff; color: var(--color-primary-dark); cursor: pointer; }
@@ -185,9 +187,27 @@
           <form class="cfg-form" id="form-connexion" role="tabpanel" aria-labelledby="onglet-connexion" novalidate>
             <div class="cfg-champ"><label for="c-login">Identifiant</label><input id="c-login" name="login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required /></div>
             <div class="cfg-champ"><label for="c-password">Mot de passe</label><input id="c-password" name="password" type="password" autocomplete="current-password" required /></div>
+            <p class="cfg-msg ok" id="c-ok" role="status" hidden></p>
             <p class="cfg-msg erreur" id="c-msg" role="alert" hidden></p>
             <button type="submit" class="btn btn-primary">Se connecter</button>
-            <p class="cfg-rgpd">Mot de passe oublié&nbsp;? Écrivez-nous à <a href="mailto:contact@lametalleriedusud.com">contact@lametalleriedusud.com</a>.</p>
+            <p class="cfg-rgpd"><button type="button" class="cfg-lien" id="lien-oubli">Mot de passe oublié&nbsp;?</button></p>
+          </form>
+
+          <form class="cfg-form" id="form-oubli" aria-labelledby="titre-oubli" novalidate hidden>
+            <h2 class="cfg-titre" id="titre-oubli">Mot de passe oublié</h2>
+            <div class="cfg-champ"><label for="o-login">Identifiant ou adresse e-mail du compte</label><input id="o-login" name="login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="160" required /></div>
+            <p class="cfg-msg erreur" id="o-msg" role="alert" hidden></p>
+            <p class="cfg-msg ok" id="o-ok" role="status" tabindex="-1" hidden>Si un compte correspond, un e-mail vient de lui être envoyé avec un lien valable une heure. Pensez à regarder dans les courriers indésirables.</p>
+            <button type="submit" class="btn btn-primary">Recevoir le lien</button>
+            <p class="cfg-rgpd"><button type="button" class="cfg-lien" id="retour-connexion">Retour à la connexion</button></p>
+          </form>
+
+          <form class="cfg-form" id="form-reinit" aria-labelledby="titre-reinit" novalidate hidden>
+            <h2 class="cfg-titre" id="titre-reinit">Choisissez votre nouveau mot de passe</h2>
+            <div class="cfg-champ"><label for="r-password">Nouveau mot de passe</label><input id="r-password" name="password" type="password" autocomplete="new-password" aria-describedby="r-password-aide" required /><small id="r-password-aide">10 caractères au minimum.</small></div>
+            <div class="cfg-champ"><label for="r-password2">Confirmez le mot de passe</label><input id="r-password2" name="password2" type="password" autocomplete="new-password" required /></div>
+            <p class="cfg-msg erreur" id="r-msg" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary">Enregistrer le mot de passe</button>
           </form>
 
           <form class="cfg-form" id="form-inscription" role="tabpanel" aria-labelledby="onglet-inscription" novalidate hidden>
