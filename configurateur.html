@@ -8,14 +8,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/style.css" />
 
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
   <style>
     .cfg-page { padding-top: 150px; padding-bottom: 56px; background: var(--color-bg-alt); min-height: 80vh; }
-    .cfg-page .container { max-width: 620px; }
+    .cfg-page .container { max-width: 1180px; }
     .cfg-page.cfg-ouvert .container { max-width: 1280px; }
     .cfg-page h1 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); margin-bottom: 8px; }
     .cfg-intro { color: var(--color-text-light); margin-bottom: 24px; line-height: 1.6; }
@@ -41,6 +41,36 @@
     .cfg-rgpd { font-size: 0.85rem; color: var(--color-text-light); line-height: 1.5; }
     .cfg-rgpd a { color: var(--color-primary); text-decoration: underline; }
     .cfg-titre { font-size: 1.15rem; }
+    /* ---- Nos engagements (à côté de la connexion) ---- */
+    #cfg-accueil { display: grid; gap: 28px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+    #cfg-accueil[hidden] { display: none; }
+    .cfg-acces { min-width: 0; }
+    .arg { --nuit: #0F1E33; --bleu: #2A5790; --clair: #8DB8EE; background: var(--nuit); color: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; font-family: Barlow, "Segoe UI", sans-serif; min-width: 0; }
+    .arg-fr { display: flex; align-items: stretch; background: #fff; color: var(--nuit); font: 600 0.82rem Outfit, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; }
+    .arg-fr i { flex: none; width: 34px; }
+    .arg-fr i:nth-child(1) { background: #0055A4; } .arg-fr i:nth-child(2) { background: #fff; } .arg-fr i:nth-child(3) { background: #EF4135; }
+    .arg-fr span { padding: 9px 14px; }
+    .arg-fr b { font-weight: 700; color: #0055A4; }
+    
+    .arg-onglets { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid rgba(141, 184, 238, 0.28); }
+    .arg-onglets button { font: 600 0.95rem Outfit, sans-serif; padding: 14px 10px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #b9c9de; cursor: pointer; }
+    .arg-onglets button[aria-selected="true"] { color: #fff; border-bottom-color: var(--clair); background: rgba(141, 184, 238, 0.08); }
+    .arg-onglets button:focus-visible { outline: 3px solid var(--clair); outline-offset: -3px; }
+    .arg-corps { padding: 22px 22px 24px; }
+    .arg-corps[hidden] { display: none; }
+    .arg-sur { font: 500 0.72rem Outfit, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--clair); }
+    .arg h2 { font: 600 clamp(1.3rem, 2.2vw, 1.65rem)/1.22 Outfit, sans-serif; color: #fff; margin: 6px 0 0; text-wrap: balance; }
+    .arg h2 em { font-style: normal; color: var(--clair); white-space: nowrap; }
+    .arg-intro { margin: 10px 0 0; color: #D5E1F0; line-height: 1.5; }
+    .arg-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    .arg article { background: rgba(141, 184, 238, 0.08); border: 1px solid rgba(141, 184, 238, 0.28); border-radius: 6px; padding: 14px 14px 12px; }
+    .arg article svg { width: 42px; height: 42px; display: block; fill: none; stroke: var(--clair); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .arg h3 { font: 600 1.02rem Outfit, sans-serif; color: #fff; margin: 10px 0 4px; }
+    .arg article p { margin: 0; font-size: 0.92rem; line-height: 1.45; color: #D5E1F0; }
+    .arg-appel { margin: 18px 0 0; color: #D5E1F0; line-height: 1.5; }
+    .arg-appel a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 980px) { #cfg-accueil { grid-template-columns: 1fr; } .cfg-acces { order: -1; } }
+    @media (max-width: 520px) { .arg-grille { grid-template-columns: 1fr; } .arg-corps { padding: 18px 16px 20px; } .arg-fr { font-size: 0.72rem; letter-spacing: 0.1em; } .arg-fr i { width: 22px; } }
     .cfg-lien { font: inherit; color: var(--color-primary); text-decoration: underline; background: none; border: 0; padding: 4px 0; cursor: pointer; }
     .cfg-barre { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .cfg-barre p { font-weight: 600; }
@@ -175,6 +205,63 @@
   <section class="cfg-page" id="cfg-page">
     <div class="container">
       <div id="cfg-accueil">
+        <aside class="arg" aria-label="Nos engagements">
+          <div class="arg-fr"><i></i><i></i><i></i><span><b>Fabriqué en France</b> &middot; atelier de Noves, Bouches-du-Rhône</span></div>
+          <div class="arg-onglets" role="tablist" aria-label="La Métallerie du Sud">
+            <button type="button" role="tab" id="arg-o1" aria-controls="arg-p1" aria-selected="true">Nos engagements</button>
+            <button type="button" role="tab" id="arg-o2" aria-controls="arg-p2" aria-selected="false">Autres pièces sur mesure</button>
+          </div>
+
+          <div class="arg-corps" id="arg-p1" role="tabpanel" aria-labelledby="arg-o1">
+            <div class="arg-sur">Fabricant &middot; Noves &middot; Bouches-du-Rhône</div>
+            <h2>Votre portail fabriqué à Noves, livré sur votre chantier le jour convenu, en <em>4 à 5 semaines</em>.</h2>
+            <div class="arg-grille">
+              <article>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="2"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M17 30l5 5 9-10"/></svg>
+                <h3>Un délai tenu.</h3>
+                <p>Nous fabriquons dans notre atelier&nbsp;: 4 à 5 semaines entre votre commande et la livraison.</p></article>
+              <article>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 14h24v20H3zM27 20h9l8 8v6H27z"/><circle cx="12" cy="36" r="4"/><circle cx="35" cy="36" r="4"/><circle cx="15" cy="23" r="5.5"/><path d="M15 20v3.4l2.2 1.6"/></svg>
+                <h3>Une livraison sur rendez-vous.</h3>
+                <p>Nous livrons sur votre chantier, au jour et à l’heure convenus. Votre équipe n’attend pas un camion annoncé dans la semaine.</p></article>
+              <article>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s14-12.5 14-24a14 14 0 10-28 0c0 11.5 14 24 14 24z"/><path d="M15 25v-7l5 3v-3l5 3v-3l5 3v4z"/></svg>
+                <h3>Un fabricant à côté de chez vous.</h3>
+                <p>Une cote qui change, une pièce à reprendre&nbsp;: vous appelez l’atelier, pas une plateforme. Nous intervenons en quelques jours.</p></article>
+              <article>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l17 10v20L24 44 7 34V14z"/><path d="M19 13v22M29 13v22"/></svg>
+                <h3>Fabriqué en France.</h3>
+                <p>Acier coupé, soudé et contrôlé dans les Bouches-du-Rhône, galvanisé et thermolaqué.</p></article>
+            </div>
+          </div>
+
+          <div class="arg-corps" id="arg-p2" role="tabpanel" aria-labelledby="arg-o2" hidden>
+            <div class="arg-sur">Au-delà du configurateur</div>
+            <h2>Nous fabriquons aussi vos <em>pièces sur mesure</em>.</h2>
+            <p class="arg-intro">Le configurateur couvre les portails, les portillons et leurs poteaux. Pour le reste, l’atelier fabrique à vos cotes.</p>
+            <div class="arg-grille">
+              <article>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12h36v24H6z"/><circle cx="15" cy="20" r="2.5"/><circle cx="24" cy="20" r="2.5"/><circle cx="33" cy="20" r="2.5"/><circle cx="15" cy="29" r="2.5"/><circle cx="24" cy="29" r="2.5"/><circle cx="33" cy="29" r="2.5"/></svg>
+                <h3>Tôles.</h3>
+                <p>Tôles découpées à vos dimensions, pleines ou perforées, platines et pièces découpées sur plan.</p></article>
+              <article>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 14h14l8 20h16"/><path d="M5 22h9l8 20h21"/><path d="M34 8v12M29 15l5 5 5-5"/></svg>
+                <h3>Pliages.</h3>
+                <p>Pliages sur mesure&nbsp;: couvertines, habillages, bavettes, profils en U ou en Z.</p></article>
+              <article>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6h12v32H18z"/><path d="M10 38h28v5H10z"/><path d="M21 22h6v8h-6z"/></svg>
+                <h3>Poteaux.</h3>
+                <p>Poteaux à la section et à la hauteur demandées, sur platine ou à sceller, avec trappe de visite.</p></article>
+              <article>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 7a10 10 0 00-9.5 13L6 34.5l7.5 7.5L28 27.5A10 10 0 0041 15l-6.5 6.5-5-1.5-1.5-5L34.5 8.5A10 10 0 0030 7z"/></svg>
+                <h3>SAV.</h3>
+                <p>Pièce à remplacer, reprise ou réglage&nbsp;: l’atelier s’en occupe, y compris sur un ouvrage déjà posé.</p></article>
+            </div>
+            <p class="arg-appel">Envoyez-nous votre plan ou vos cotes&nbsp;: <a href="index.html#contact">demander un prix</a>.</p>
+          </div>
+        </aside>
+
+        <div class="cfg-acces">
         <h1>Configurateur</h1>
         <p class="cfg-intro">Espace réservé aux professionnels. Configurez votre portail, votre portillon ou vos poteaux et obtenez votre prix, à vos conditions. Première visite&nbsp;? Créez votre compte&nbsp;: il est ouvert après validation par La Métallerie du Sud.</p>
 
@@ -231,6 +318,7 @@
           <div class="cfg-form" id="cfg-envoye" hidden>
             <p class="cfg-msg ok" role="status" tabindex="-1" id="cfg-envoye-msg"><strong>Votre demande est envoyée.</strong><br />La Métallerie du Sud ouvre votre compte après vérification. Vous pourrez alors vous connecter avec l’identifiant et le mot de passe que vous venez de choisir.</p>
           </div>
+        </div>
         </div>
       </div>
 

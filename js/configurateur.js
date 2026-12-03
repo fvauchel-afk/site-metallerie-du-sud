@@ -22,6 +22,20 @@
     fc.hidden = inscription; fi.hidden = !inscription; envoye.hidden = true; fo.hidden = true; fr.hidden = true;
   }
   function seul(form) { fc.hidden = true; fi.hidden = true; envoye.hidden = true; fo.hidden = form !== fo; fr.hidden = form !== fr; oc.setAttribute("aria-selected", "true"); oi.setAttribute("aria-selected", "false"); }
+  // Volet « Nos engagements » : deux onglets, flèches gauche / droite au clavier.
+  var ao = [$("arg-o1"), $("arg-o2")], ap = [$("arg-p1"), $("arg-p2")];
+  function volet(n, focus) {
+    ao.forEach(function (b, k) { b.setAttribute("aria-selected", String(k === n)); b.tabIndex = k === n ? 0 : -1; ap[k].hidden = k !== n; });
+    if (focus) ao[n].focus();
+  }
+  if (ao[0] && ao[1]) {
+    ao.forEach(function (b, k) {
+      b.addEventListener("click", function () { volet(k); });
+      b.addEventListener("keydown", function (e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); volet(1 - k, true); } });
+    });
+    volet(0);
+  }
+
   oc.addEventListener("click", function () { onglet(false); });
   oi.addEventListener("click", function () { onglet(true); });
 
